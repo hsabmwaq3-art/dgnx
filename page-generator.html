@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Node.js script to generate 2000+ Arabic SEO-optimized pages for UAE car services">
+    <title>Page Generator for UAE Car Services</title>
+</head>
+<body>
+    <script>
+        // Complete UAE data structure for generating 2000+ pages
+        const completeUAEData = {
+            emirates: {
+                dubai: {
+                    name: 'دبي',
+                    areas: [
+                        'ديرة', 'بر دبي', 'جميرا', 'الخليج التجاري', 'مدينة دبي الطبية', 'داون تاون دبي',
+                        'دبي مارينا', 'جميرا بيتش ريزيدنس', 'النهضة', 'الكرامة', 'أود ميثاء', 'البرشاء',
+                        'الصفوح', 'أم سقيم', 'الجداف', 'مدينة دبي للإنترنت', 'مدينة دبي للإعلام',
+                        'موتور سيتي', 'المدينة الأكاديمية', 'دبي لاند', 'نخلة جميرا', 'نخلة جبل علي',
+                        'الوصل', 'الطوار', 'الراس', 'الممزر', 'القوز', 'السطوة', 'الرفاعة',
+                        'الخبيصي', 'المزهر', 'ورسان', 'المرقبات', 'الجافلية', 'البدع', 'الشندغة',
+                        'العوير', 'حتا', 'المدام', 'الأوير', 'الخوانيج', 'مدحة', 'ليموزين دبي',
+                        'البستان', 'الليسيلي', 'المنخول', 'الحمريا', 'الاتحاد', 'الكرامة الجديدة'
+                    ],
+                    neighborhoods: [
+                        'جميرا ١', 'جميرا ٢', 'جميرا ٣', 'الصفا ١', 'الصفا ٢', 'الوصل',
+                        'الثنية الأولى', 'الثنية الثانية', 'الثنية الثالثة', 'الثنية الرابعة', 'الثنية الخامسة',
+                        'أم هرير ١', 'أم هرير ٢', 'أم الشيف', 'المهيدب', 'الحدود'
+                    ]
+                },
+                abudhabi: {
+                    name: 'أبوظبي',
+                    areas: [
+                        'أبوظبي', 'العين', 'الظفرة', 'جزيرة ياس', 'مدينة زايد', 'الكورنيش', 'الخالدية',
+                        'الزعفرانة', 'المقطع', 'شخبوط سيتي', 'الريمان', 'الشهامة', 'بني ياس', 'المشرف',
+                        'الخبيصي', 'الباهية', 'المصفح', 'محمد بن زايد', 'الراحة', 'خليفة سيتي',
+                        'الوثبة', 'الشمخة', 'المرفأ', 'الحمرانية', 'الراوية', 'العريان', 'ياس آيلاند',
+                        'جزيرة السعديات', 'الرمان', 'البطين', 'مدينة خليفة أ', 'مدينة خليفة ب',
+                        'العاصمة الجديدة', 'أبوظبي مول', 'دلما مول', 'شارع النجدة', 'شارع الشيخ راشد',
+                        'دبي العين رود', 'شارع المطار', 'كورنيش أبوظبي'
+                    ],
+                    neighborhoods: [
+                        'الكرامة', 'المنهل', 'الدانة', 'الخبيرة', 'البستان', 'الوزة',
+                        'الخليج العربي', 'الورود', 'الحديقة', 'الفلاح', 'النادي السياحي'
+                    ]
+                },
+                sharjah: {
+                    name: 'الشارقة',
+                    areas: [
+                        'الشارقة', 'الذيد', 'كلباء', 'خورفكان', 'دبا الحصن', 'النهدة', 'الطيبة', 'الرولة',
+                        'السيوح', 'الرمرام', 'المجاز', 'القاسمية', 'الغافية', 'الخالدية', 'السلامة',
+                        'الفشت', 'الحيرة', 'الزبير', 'الصناعية', 'مليحة', 'الحمرية', 'العزرا',
+                        'الطيبة الجديدة', 'الوحدة', 'الفيصلية', 'الماجد', 'الريان', 'النادي السياحي',
+                        'الزاهدة', 'الوصايا', 'المرجة', 'البحيرة', 'الممشى', 'الجزات', 'الزلفة'
+                    ],
+                    neighborhoods: [
+                        'الفيض', 'الورقاء', 'الحضيبة', 'الراشدية', 'الحليو', 'المعمورة',
+                        'الأنصار', 'الفيحاء', 'المريجة', 'الشويهين', 'الياسمين'
+                    ]
+                },
+                ajman: {
+                    name: 'عجمان',
+                    areas: [
+                        'عجمان', 'الراشدية', 'الحميدية', 'الجرف', 'مصفوت', 'النعيمية', 'الروضة',
+                        'العالية', 'الزوراء', 'الحليو', 'العروبة', 'الكرامة', 'الصناعية',
+                        'المويهات', 'التلال', 'الحمراء', 'القويع'
+                    ],
+                    neighborhoods: [
+                        'النخيل ١', 'النخيل ٢', 'الفردوس', 'الأندلس', 'الصفا',
+                        'المدينة الجامعية', 'البحيرة', 'المنطقة الحرة'
+                    ]
+                },
+                fujairah: {
+                    name: 'الفجيرة',
+                    areas: [
+                        'الفجيرة', 'دبا الفجيرة', 'البدية', 'قدفع', 'الحيل', 'السكمكم', 'الطويين',
+                        'مربح', 'القريا', 'مسافي', 'الحبحب', 'القرية', 'الثقيب', 'رؤوس الجبال',
+                        'الأقة', 'الزبارة', 'الفقيت', 'الحلاة', 'اللبسة'
+                    ],
+                    neighborhoods: [
+                        'الغرفة', 'الروضة', 'الفاصل', 'الرفيصة', 'العقة', 'الطف'
+                    ]
+                },
+                rak: {
+                    name: 'رأس الخيمة',
+                    areas: [
+                        'رأس الخيمة', 'الرمس', 'الجزيرة الحمراء', 'الحمرانية', 'النخيل', 'الظيت',
+                        'الخران', 'معيريض', 'شعم', 'غليلة', 'وادي شحة', 'الجير', 'خت',
+                        'المنيعي', 'الغيل', 'البحيص', 'الديقداقة'
+                    ],
+                    neighborhoods: [
+                        'المعمورة', 'الحيدرية', 'القرم', 'الرعفة', 'المحيطة'
+                    ]
+                },
+                uaq: {
+                    name: 'أم القيوين',
+                    areas: [
+                        'أم القيوين', 'الراشد', 'فلج المعلا', 'السنية', 'الدرة', 'الحرف'
+                    ],
+                    neighborhoods: [
+                        'الحرايف', 'الكيس', 'فلج الهميلة', 'العيفة'
+                    ]
+                }
+            },
+            services: [
+                'ونش السيارات', 'إصلاح السيارات', 'صيانة السيارات', 'خدمات الطوارئ',
+                'سحب السيارات', 'بطاريات السيارات', 'تغيير الإطارات', 'فتح السيارات المغلقة',
+                'خدمات الطريق', 'إصلاح الفرامل', 'إصلاح المحركات', 'خدمات التبريد',
+                'خدمات الكهرباء', 'تشخيص الأعطال', 'خدمات الوقود', 'تركيب قطع غيار'
+            ],
+            carTypes: [
+                'السيارات الصغيرة', 'السيارات الكبيرة', 'الشاحنات الخفيفة', 'الشاحنات الثقيلة',
+                'الحافلات', 'الدراجات النارية', 'السيارات الرياضية', 'السيارات الفاخرة'
+            ],
+            emergencyTypes: [
+                'عطل المحرك', 'نفاد الوقود', 'بطارية ضعيفة', 'إطار مثقوب', 'حادث طريق',
+                'مفاتيح مفقودة', 'ماء في المحرك', 'عطل الفرامل', 'عطل كهربائي'
+            ]
+        };
+
+        // Generate page content with SEO optimization
+        function generateSEOPageContent(emirate, area = null, service = null, carType = null, emergency = null) {
+            const emirateData = completeUAEData.emirates[emirate];
+            if (!emirateData) return null;
+
+            let title, description, keywords, content, h1, canonicalUrl;
+            
+            // Generate unique title combinations
+            if (emergency && area && service) {
+                title = `${service} لحالات ${emergency} في ${area} - ${emirateData.name} | 0588407511`;
+                h1 = `${service} المتخصص لحالات ${emergency} في ${area}`;
+                description = `خدمات ${service} المتخصصة لحالات ${emergency} في ${area}، ${emirateData.name}. فريق خبراء متاح 24/7 للاستجابة الفورية. اتصل 0588407511`;
+                keywords = `${service} ${area}, ${emergency} ${area}, طوارئ السيارات ${emirateData.name}, ${service} ${emirateData.name}`;
+            } else if (carType && service && area) {
+                title = `${service} للـ${carType} في ${area} - ${emirateData.name} | 0588407511`;
+                h1 = `${service} المتخصص للـ${carType} في منطقة ${area}`;
+                description = `خدمات ${service} المتخصصة للـ${carType} في ${area}، ${emirateData.name}. خبرة واسعة مع جميع أنواع ${carType}. اتصل 0588407511`;
+                keywords = `${service} ${carType}, ${carType} ${area}, خدمات ${carType} ${emirateData.name}`;
+            } else if (service && area) {
+                title = `${service} في ${area} - ${emirateData.name} | خدمة 24 ساعة | 0588407511`;
+                h1 = `${service} المحترف في ${area}`;
+                description = `أفضل خدمات ${service} في ${area}، ${emirateData.name}. فريق محترف وخدمة سريعة على مدار 24 ساعة. أسعار منافسة - اتصل 0588407511`;
+                keywords = `${service} ${area}, ${service} ${emirateData.name}, خدمات السيارات ${area}`;
+            } else if (area) {
+                title = `خدمات السيارات الشاملة في ${area} - ${emirateData.name} | 0588407511`;
+                h1 = `خدمات السيارات الشاملة في ${area}`;
+                description = `جميع خدمات السيارات في ${area}، ${emirateData.name}. ونش، إصلاح، صيانة وطوارئ. فريق محترف وخدمة سريعة 24/7. اتصل 0588407511`;
+                keywords = `خدمات السيارات ${area}, ونش ${area}, إصلاح السيارات ${area}, ${emirateData.name}`;
+            } else if (service) {
+                title = `${service} في ${emirateData.name} | خدمة متخصصة ومحترفة | 0588407511`;
+                h1 = `${service} المتخصص في إمارة ${emirateData.name}`;
+                description = `خدمات ${service} المتخصصة في جميع أنحاء ${emirateData.name}. فريق خبراء وأدوات حديثة. متاح 24/7 - اتصل 0588407511`;
+                keywords = `${service} ${emirateData.name}, ${service} الإمارات`;
+            } else {
+                title = `خدمات السيارات في ${emirateData.name} | الأفضل في الإمارات | 0588407511`;
+                h1 = `خدمات السيارات الرائدة في إمارة ${emirateData.name}`;
+                description = `أفضل خدمات السيارات في ${emirateData.name}. ونش، إصلاح، صيانة وطوارئ في جميع المناطق. خدمة 24/7 - اتصل 0588407511`;
+                keywords = `خدمات السيارات ${emirateData.name}, ونش ${emirateData.name}`;
+            }
+
+            // Generate unique content
+            content = generateUniqueContent(emirateData, area, service, carType, emergency);
+            
+            // Create canonical URL
+            let urlParts = [emirate];
+            if (area) urlParts.push(area.replace(/\s+/g, '-'));
+            if (service) urlParts.push(service.replace(/\s+/g, '-'));
+            if (carType) urlParts.push(carType.replace(/\s+/g, '-'));
+            if (emergency) urlParts.push(emergency.replace(/\s+/g, '-'));
+            canonicalUrl = urlParts.join('-') + '.html';
+
+            return {
+                title,
+                description,
+                keywords,
+                h1,
+                content,
+                canonicalUrl,
+                emirateData,
+                area,
+                service,
+                carType,
+                emergency
+            };
+        }
+
+        function generateUniqueContent(emirateData, area, service, carType, emergency) {
+            let content = '';
+            
+            // Introduction section
+            if (emergency && area && service) {
+                content += `
+                    <div class="hero-section">
+                        <h1>${service} المتخصص لحالات ${emergency} في ${area}</h1>
+                        <p class="lead">عندما تواجه مشكلة ${emergency} في ${area}، نحن هنا لمساعدتك فوراً. فريقنا المتخصص في ${service} يصل إليك بأسرع وقت ممكن.</p>
+                        <div class="cta-buttons">
+                            <a href="tel:0588407511" class="btn-primary">اتصل الآن 0588407511</a>
+                            <a href="https://wa.me/971588407511" class="btn-secondary">واتساب</a>
+                        </div>
+                    </div>
+
+                    <div class="content-section">
+                        <h2>كيف نتعامل مع حالات ${emergency} في ${area}؟</h2>
+                        <p>مشكلة ${emergency} تحتاج إلى تدخل سريع ومحترف. في منطقة ${area}، نوفر خدمات ${service} المتخصصة للتعامل مع هذا النوع من المشاكل بكفاءة عالية.</p>
+                        
+                        <h3>إجراءاتنا للتعامل مع ${emergency}:</h3>
+                        <ul>
+                            <li>استقبال اتصالكم والتأكد من تفاصيل الموقع في ${area}</li>
+                            <li>إرسال فريق ${service} المتخصص إلى موقعكم</li>
+                            <li>تشخيص سريع وشامل لحالة ${emergency}</li>
+                            <li>تطبيق الحلول المناسبة باستخدام أحدث الأدوات</li>
+                            <li>اختبار السيارة للتأكد من سلامة الإصلاح</li>
+                        </ul>
+
+                        <div class="info-box">
+                            <h3>نصائح مهمة عند مواجهة ${emergency}:</h3>
+                            <p>لا تحاول إصلاح المشكلة بنفسك إذا لم تكن متأكداً من الطريقة الصحيحة. اتصل بنا فوراً على 0588407511 ودعنا نتولى الأمر بأمان.</p>
+                        </div>
+                    </div>
+                `;
+            } else if (carType && service && area) {
+                content += `
+                    <div class="hero-section">
+                        <h1>${service} المتخصص للـ${carType} في ${area}</h1>
+                        <p class="lead">نقدم خدمات ${service} المتخصصة للـ${carType} في منطقة ${area} بخبرة واسعة وأدوات حديثة مخصصة لهذا النوع من المركبات.</p>
+                    </div>
+
+                    <div class="content-section">
+                        <h2>خبرتنا مع ${carType} في ${area}</h2>
+                        <p>نتميز بخبرة واسعة في التعامل مع ${carType}، ونفهم المتطلبات الخاصة لهذا النوع من المركبات في منطقة ${area}.</p>
+
+                        <h3>خدماتنا المتخصصة للـ${carType}:</h3>
+                        <div class="services-list">
+                            ${completeUAEData.services.map(s => `<div class="service-item"><strong>${s}</strong> - مخصص للـ${carType}</div>`).join('')}
+                        </div>
+
+                        <h3>لماذا نحن الخيار الأفضل للـ${carType} في ${area}؟</h3>
+                        <ul>
+                            <li>فريق متخصص في التعامل مع ${carType}</li>
+                            <li>أدوات ومعدات مخصصة لهذا النوع من المركبات</li>
+                            <li>خبرة طويلة في منطقة ${area}</li>
+                            <li>أسعار مناسبة وشفافة</li>
+                            <li>ضمان على جودة العمل</li>
+                        </ul>
+                    </div>
+                `;
+            } else if (service && area) {
+                content += `
+                    <div class="hero-section">
+                        <h1>${service} المحترف في ${area}</h1>
+                        <p class="lead">نوفر أفضل خدمات ${service} في منطقة ${area} مع فريق محترف وخدمة سريعة على مدار الساعة.</p>
+                    </div>
+
+                    <div class="content-section">
+                        <h2>لماذا ${service} في ${area} مع خدماتنا؟</h2>
+                        <p>منطقة ${area} تحتاج إلى خدمات ${service} موثوقة ومحترفة، ونحن نقدم هذه الخدمة بأعلى معايير الجودة.</p>
+
+                        <h3>مميزات خدمة ${service} في ${area}:</h3>
+                        <ul>
+                            <li>وصول سريع إلى جميع أجزاء ${area}</li>
+                            <li>فريق مدرب ومحترف</li>
+                            <li>أدوات ومعدات حديثة</li>
+                            <li>خدمة 24 ساعة في اليوم</li>
+                            <li>أسعار تنافسية</li>
+                            <li>ضمان على الخدمة</li>
+                        </ul>
+
+                        <h3>كيف نقدم خدمة ${service} في ${area}؟</h3>
+                        <p>عندما تتصل بنا من ${area}، نتأكد من وصول الفريق المناسب إليك بأسرع وقت ممكن مع جميع الأدوات اللازمة.</p>
+                    </div>
+
+                    <div class="areas-coverage">
+                        <h2>تغطيتنا في ${emirateData.name}</h2>
+                        <p>بالإضافة إلى ${area}، نقدم خدمات ${service} في جميع مناطق ${emirateData.name}:</p>
+                        <div class="areas-grid">
+                            ${emirateData.areas.filter(a => a !== area).slice(0, 8).map(a => `<div class="area-item"><a href="${emirateData.name.replace(/\s+/g, '-')}-${a.replace(/\s+/g, '-')}-${service.replace(/\s+/g, '-')}.html">${service} في ${a}</a></div>`).join('')}
+                        </div>
+                    </div>
+                `;
+            } else if (area) {
+                content += `
+                    <div class="hero-section">
+                        <h1>خدمات السيارات الشاملة في ${area}</h1>
+                        <p class="lead">جميع خدمات السيارات في ${area} تحت سقف واحد. نوفر حلول شاملة لجميع مشاكل السيارات بخدمة محترفة وسريعة.</p>
+                    </div>
+
+                    <div class="content-section">
+                        <h2>خدماتنا في ${area}</h2>
+                        <p>منطقة ${area} في ${emirateData.name} تستحق أفضل خدمات السيارات، ونحن هنا لتقديم هذه الخدمة بأعلى المعايير.</p>
+
+                        <div class="services-showcase">
+                            ${completeUAEData.services.map(service => `
+                                <div class="service-card">
+                                    <h3><a href="${emirateData.name.replace(/\s+/g, '-')}-${area.replace(/\s+/g, '-')}-${service.replace(/\s+/g, '-')}.html">${service} في ${area}</a></h3>
+                                    <p>خدمة محترفة ومتاحة 24/7</p>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <h3>معلومات عن منطقة ${area}</h3>
+                        <p>نعرف منطقة ${area} جيداً، بما في ذلك جميع الشوارع والطرق الرئيسية، مما يضمن وصولنا إليكم بأسرع وقت ممكن.</p>
+                    </div>
+                `;
+            }
+
+            // Add common sections
+            content += `
+                <div class="contact-section">
+                    <h2>اتصل بنا الآن</h2>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <h3>📞 هاتف</h3>
+                            <p><a href="tel:0588407511">0588407511</a></p>
+                        </div>
+                        <div class="contact-item">
+                            <h3>💬 واتساب</h3>
+                            <p><a href="https://wa.me/971588407511">0588407511</a></p>
+                        </div>
+                        <div class="contact-item">
+                            <h3>⏰ ساعات العمل</h3>
+                            <p>24 ساعة - 7 أيام في الأسبوع</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-section">
+                    <h2>الأسئلة الشائعة</h2>
+                    <div class="faq-item">
+                        <h3>كم يستغرق وصولكم؟</h3>
+                        <p>نحرص على الوصول في أسرع وقت ممكن، عادة خلال 15-30 دقيقة حسب الموقع والظروف.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>هل تقدمون ضمان على الخدمة؟</h3>
+                        <p>نعم، نقدم ضمان على جميع خدماتنا مع متابعة ما بعد الخدمة.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>هل الأسعار ثابتة؟</h3>
+                        <p>نعم، أسعارنا شفافة وثابتة بدون أي رسوم خفية.</p>
+                    </div>
+                </div>
+            `;
+
+            return content;
+        }
+
+        // Generate complete HTML page
+        function generateHTMLPage(pageData) {
+            return `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="${pageData.description}">
+    <meta name="keywords" content="${pageData.keywords}">
+    <meta property="og:title" content="${pageData.title}">
+    <meta property="og:description" content="${pageData.description}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yourwebsite.com/${pageData.canonicalUrl}">
+    <title>${pageData.title}</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="canonical" href="https://yourwebsite.com/${pageData.canonicalUrl}">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "AutoRepair",
+        "name": "${pageData.service ? pageData.service : 'خدمات السيارات'} - ${pageData.emirateData.name}",
+        "description": "${pageData.description}",
+        "telephone": "0588407511",
+        "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "AE",
+            "addressRegion": "${pageData.emirateData.name}",
+            "addressLocality": "${pageData.area || pageData.emirateData.name}"
+        },
+        "areaServed": "${pageData.area || pageData.emirateData.name}",
+        "serviceType": "${pageData.service || 'خدمات السيارات الشاملة'}"
+    }
+    </script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1><a href="index.html">خدمات السيارات الإمارات</a></h1>
+                    <p>ونش وخدمات طوارئ على مدار الساعة</p>
+                </div>
+                <div class="contact-info">
+                    <div class="phone-number">
+                        <a href="tel:0588407511" class="phone-btn">📞 0588407511</a>
+                    </div>
+                    <div class="whatsapp">
+                        <a href="https://wa.me/971588407511" target="_blank" class="whatsapp-btn">💬 واتساب</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <ul class="nav-menu">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li class="dropdown">
+                    <a href="#emirates">الإمارات</a>
+                    <ul class="dropdown-menu">
+                        ${Object.keys(completeUAEData.emirates).map(e => `<li><a href="${e}.html">${completeUAEData.emirates[e].name}</a></li>`).join('')}
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#services">الخدمات</a>
+                    <ul class="dropdown-menu">
+                        ${completeUAEData.services.slice(0, 6).map(s => `<li><a href="${s.replace(/\s+/g, '-')}.html">${s}</a></li>`).join('')}
+                    </ul>
+                </li>
+                <li><a href="index.html#contact">اتصل بنا</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="index.html">الرئيسية</a>
+            ${pageData.emirateData ? ` > <a href="${Object.keys(completeUAEData.emirates).find(k => completeUAEData.emirates[k] === pageData.emirateData)}.html">${pageData.emirateData.name}</a>` : ''}
+            ${pageData.area ? ` > <a href="${Object.keys(completeUAEData.emirates).find(k => completeUAEData.emirates[k] === pageData.emirateData)}-${pageData.area.replace(/\s+/g, '-')}.html">${pageData.area}</a>` : ''}
+            ${pageData.service ? ` > ${pageData.service}` : ''}
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            ${pageData.content}
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>خدمات السيارات الإمارات</h3>
+                    <p>أفضل خدمات السيارات في دولة الإمارات العربية المتحدة مع فريق محترف متاح على مدار الساعة</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>اتصل بنا</h3>
+                    <p>📞 <a href="tel:0588407511">0588407511</a></p>
+                    <p>💬 <a href="https://wa.me/971588407511">واتساب</a></p>
+                    <p>⏰ متاح 24/7</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 خدمات السيارات الإمارات. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/971588407511" target="_blank" title="تواصل معنا عبر الواتساب">
+            <span class="whatsapp-icon">💬</span>
+            <span class="whatsapp-text">واتساب</span>
+        </a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>`;
+        }
+
+        // Function to generate all pages
+        function generateAllPages() {
+            const pages = [];
+            let pageCount = 0;
+
+            // Generate emirates pages (7 pages)
+            Object.keys(completeUAEData.emirates).forEach(emirateKey => {
+                const emirateData = completeUAEData.emirates[emirateKey];
+                const pageData = generateSEOPageContent(emirateKey);
+                if (pageData) {
+                    pages.push({
+                        filename: `${emirateKey}.html`,
+                        content: generateHTMLPage(pageData)
+                    });
+                    pageCount++;
+                }
+            });
+
+            // Generate area pages for each emirate (approx 150+ pages)
+            Object.keys(completeUAEData.emirates).forEach(emirateKey => {
+                const emirateData = completeUAEData.emirates[emirateKey];
+                emirateData.areas.forEach(area => {
+                    const pageData = generateSEOPageContent(emirateKey, area);
+                    if (pageData) {
+                        pages.push({
+                            filename: `${emirateKey}-${area.replace(/\s+/g, '-')}.html`,
+                            content: generateHTMLPage(pageData)
+                        });
+                        pageCount++;
+                    }
+                });
+            });
+
+            // Generate service pages for each area (approx 2000+ pages)
+            Object.keys(completeUAEData.emirates).forEach(emirateKey => {
+                const emirateData = completeUAEData.emirates[emirateKey];
+                emirateData.areas.forEach(area => {
+                    completeUAEData.services.forEach(service => {
+                        const pageData = generateSEOPageContent(emirateKey, area, service);
+                        if (pageData) {
+                            pages.push({
+                                filename: `${emirateKey}-${area.replace(/\s+/g, '-')}-${service.replace(/\s+/g, '-')}.html`,
+                                content: generateHTMLPage(pageData)
+                            });
+                            pageCount++;
+                        }
+                    });
+                });
+            });
+
+            // Generate car type specific pages (additional 500+ pages)
+            Object.keys(completeUAEData.emirates).forEach(emirateKey => {
+                const emirateData = completeUAEData.emirates[emirateKey];
+                emirateData.areas.slice(0, 10).forEach(area => { // Limit to first 10 areas per emirate
+                    completeUAEData.services.slice(0, 8).forEach(service => { // Limit to first 8 services
+                        completeUAEData.carTypes.slice(0, 4).forEach(carType => { // Limit to first 4 car types
+                            const pageData = generateSEOPageContent(emirateKey, area, service, carType);
+                            if (pageData) {
+                                pages.push({
+                                    filename: `${emirateKey}-${area.replace(/\s+/g, '-')}-${service.replace(/\s+/g, '-')}-${carType.replace(/\s+/g, '-')}.html`,
+                                    content: generateHTMLPage(pageData)
+                                });
+                                pageCount++;
+                            }
+                        });
+                    });
+                });
+            });
+
+            console.log(`Generated ${pageCount} pages`);
+            return pages;
+        }
+
+        // Generate sitemap
+        function generateSitemap(pages) {
+            const urls = pages.map(page => `
+    <url>
+        <loc>https://yourwebsite.com/${page.filename}</loc>
+        <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>`).join('');
+
+            return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+        <loc>https://yourwebsite.com/</loc>
+        <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>1.0</priority>
+    </url>${urls}
+</urlset>`;
+        }
+
+        // Main execution function
+        function executeGeneration() {
+            console.log('Starting page generation...');
+            const allPages = generateAllPages();
+            
+            console.log('Generating sitemap...');
+            const sitemap = generateSitemap(allPages);
+            
+            console.log(`Successfully generated ${allPages.length} pages and sitemap`);
+            
+            // Return data for download
+            return {
+                pages: allPages,
+                sitemap: sitemap,
+                totalPages: allPages.length
+            };
+        }
+
+        // Export for browser usage
+        window.UAECarServicesGenerator = {
+            generateAllPages,
+            generateSitemap,
+            executeGeneration,
+            completeUAEData
+        };
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://yourwebsite.com/sitemap.xml
+
+# Disallow admin or private directories (if any)
+Disallow: /admin/
+Disallow: /private/
+Disallow: /temp/
+
+# Allow important pages
+Allow: /dubai.html
+Allow: /abudhabi.html
+Allow: /sharjah.html
+Allow: /ajman.html
+Allow: /fujairah.html
+Allow: /rak.html
+Allow: /uaq.html
+
+# Allow service pages
+Allow: /winch-services.html
+Allow: /car-repair.html
+Allow: /maintenance.html
+Allow: /emergency.html
+Allow: /towing.html
+
+# Allow area-specific pages
+Allow: /dubai-*
+Allow: /abudhabi-*
+Allow: /sharjah-*
+Allow: /ajman-*
+Allow: /fujairah-*
+Allow: /rak-*
+Allow: /uaq-*
+
+# Crawl delay (optional)
+Crawl-delay: 1
